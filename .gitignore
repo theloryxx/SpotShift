@@ -1,0 +1,31 @@
+# Local personal config, tokens, browser profile & checklists (never commit!)
+.config.json
+.quick_transfer_list.json
+.app_profile/
+
+# Exported personal Spotify backups & reports
+spotify_backup*.json
+spotify_export*.*
+skipped_tracks*.*
+Playlist*.json
+YourLibrary.json
+backups/
+
+# Build & Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+dist/
+build/
+*.spec
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+*.lnk
+.vscode/
+.idea/

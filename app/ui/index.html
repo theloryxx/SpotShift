@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#050907" />
+  <title>SpotShift</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="neon-orb orb-1"></div>
+    <div class="neon-orb orb-2"></div>
+    <div class="neon-orb orb-3"></div>
+    <div class="neon-grid"></div>
+
+    <!-- Lightweight static SVG seasonal backdrops (only active theme is displayed) -->
+    <!-- Winter: starry alpine peaks & snow-covered pines -->
+    <svg class="season-scene scene-winter" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="winMtn1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60b6e8" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#071324" stop-opacity="0.92"/>
+        </linearGradient>
+        <linearGradient id="winMtn2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#357ca8" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#040b16" stop-opacity="0.98"/>
+        </linearGradient>
+      </defs>
+      <!-- Distant snowy mountains -->
+      <path d="M0 640 L180 480 L340 570 L560 410 L760 545 L980 430 L1180 540 L1340 460 L1440 530 L1440 800 L0 800 Z" fill="url(#winMtn1)"/>
+      <!-- Mid snow ridges -->
+      <path d="M0 690 Q240 610 490 660 T980 635 T1440 670 L1440 800 L0 800 Z" fill="url(#winMtn2)"/>
+      <!-- Snow-dusted evergreen pine silhouettes -->
+      <g fill="#061220" opacity="0.92">
+        <polygon points="105,690 130,615 155,690"/><polygon points="112,650 130,595 148,650"/>
+        <polygon points="168,705 188,645 208,705"/>
+        <polygon points="310,720 335,640 360,720"/><polygon points="318,675 335,618 352,675"/>
+        <polygon points="990,700 1018,610 1046,700"/><polygon points="999,652 1018,590 1037,652"/>
+        <polygon points="1075,710 1098,642 1121,710"/>
+        <polygon points="1220,695 1252,598 1284,695"/><polygon points="1230,645 1252,576 1274,645"/>
+        <polygon points="1310,715 1335,640 1360,715"/>
+      </g>
+      <!-- Crisp frost highlight on mountain crests -->
+      <path d="M180 480 L215 505 L190 502 L162 508 Z M560 410 L608 446 L572 440 L535 452 Z M980 430 L1022 462 L988 455 L952 465 Z" fill="#c7f0ff" opacity="0.34"/>
+    </svg>
+
+    <!-- Spring: soft meadow hills & blooming sakura branch -->
+    <svg class="season-scene scene-spring" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sprHill1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#0d1713" stop-opacity="0.92"/>
+        </linearGradient>
+        <linearGradient id="sprHill2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff7ac6" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#110811" stop-opacity="0.96"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 645 Q320 555 680 620 T1440 585 L1440 800 L0 800 Z" fill="url(#sprHill1)"/>
+      <path d="M0 705 Q380 640 780 695 T1440 660 L1440 800 L0 800 Z" fill="url(#sprHill2)"/>
+      <!-- Graceful sakura blossom branch top-right -->
+      <g class="breeze-branch" opacity="0.82">
+        <path d="M1445 75 Q1320 95 1215 148 T1035 178" fill="none" stroke="#3a202d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M1290 112 Q1245 75 1190 70" fill="none" stroke="#3a202d" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M1175 156 Q1130 198 1085 215" fill="none" stroke="#3a202d" stroke-width="3" stroke-linecap="round"/>
+        <!-- Soft cherry blossoms -->
+        <g fill="#ff94d1" opacity="0.85">
+          <circle cx="1335" cy="88" r="10"/><circle cx="1315" cy="100" r="7"/><circle cx="1275" cy="95" r="9"/>
+          <circle cx="1210" cy="72" r="8"/><circle cx="1185" cy="76" r="10"/><circle cx="1235" cy="138" r="11"/>
+          <circle cx="1180" cy="152" r="9"/><circle cx="1135" cy="172" r="10"/><circle cx="1095" cy="208" r="8"/>
+          <circle cx="1052" cy="176" r="9"/><circle cx="1032" cy="182" r="6"/>
+        </g>
+        <g fill="#ffd1ec" opacity="0.75">
+          <circle cx="1333" cy="86" r="4"/><circle cx="1233" cy="136" r="4.5"/><circle cx="1183" cy="74" r="4"/>
+          <circle cx="1133" cy="170" r="4"/><circle cx="1050" cy="174" r="3.5"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Summer: sunlit golden meadow field with swaying grass & warm sunbeams -->
+    <svg class="season-scene scene-summer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="sumSun" cx="86%" cy="10%" r="48%">
+          <stop offset="0%" stop-color="#ffe47a" stop-opacity="0.42"/>
+          <stop offset="35%" stop-color="#ffbe2e" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#ffbe2e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="sumField1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#65a30d" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#0b1a10" stop-opacity="0.95"/>
+        </linearGradient>
+        <linearGradient id="sumField2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d97706" stop-opacity="0.28"/>
+          <stop offset="50%" stop-color="#16301b" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#07100a" stop-opacity="0.98"/>
+        </linearGradient>
+      </defs>
+      <!-- Warm sun glow -->
+      <rect width="1440" height="800" fill="url(#sumSun)"/>
+      <!-- Rolling sunlit meadow hills -->
+      <path d="M0 615 Q340 540 720 595 T1440 565 L1440 800 L0 800 Z" fill="url(#sumField1)"/>
+      <path d="M0 675 Q380 615 800 665 T1440 630 L1440 800 L0 800 Z" fill="url(#sumField2)"/>
+      <!-- Swaying meadow grass tufts (pure GPU CSS sway) -->
+      <g class="grass-sway-a" stroke="#4d7c0f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.72">
+        <path d="M90 795 Q84 730 102 685"/><path d="M108 795 Q116 742 130 704"/>
+        <path d="M240 795 Q232 726 254 678"/><path d="M262 795 Q270 738 286 696"/>
+        <path d="M440 795 Q434 735 452 690"/><path d="M620 795 Q614 728 634 684"/>
+        <path d="M840 795 Q832 722 854 672"/><path d="M1040 795 Q1034 732 1054 686"/>
+        <path d="M1230 795 Q1222 720 1245 668"/><path d="M1355 795 Q1348 730 1370 684"/>
+      </g>
+      <g class="grass-sway-b" stroke="#eab308" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.58">
+        <path d="M165 795 Q172 738 158 696"/><path d="M350 795 Q358 732 342 688"/>
+        <path d="M530 795 Q540 736 524 692"/><path d="M740 795 Q748 730 732 686"/>
+        <path d="M945 795 Q955 734 938 690"/><path d="M1140 795 Q1150 726 1132 682"/>
+        <path d="M1300 795 Q1310 734 1294 692"/>
+      </g>
+    </svg>
+
+    <!-- Autumn: golden-copper forest ridge & maple branch -->
+    <svg class="season-scene scene-autumn" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="autHill1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ea580c" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#170a05" stop-opacity="0.95"/>
+        </linearGradient>
+        <linearGradient id="autHill2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b45309" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#0d0603" stop-opacity="0.98"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 630 Q300 555 660 615 T1440 575 L1440 800 L0 800 Z" fill="url(#autHill1)"/>
+      <path d="M0 695 Q390 630 810 685 T1440 650 L1440 800 L0 800 Z" fill="url(#autHill2)"/>
+      <!-- Autumn tree canopies along the ridge -->
+      <g opacity="0.62">
+        <circle cx="150" cy="655" r="46" fill="#c2410c"/><circle cx="205" cy="672" r="36" fill="#d97706"/>
+        <circle cx="1180" cy="642" r="52" fill="#b45309"/><circle cx="1245" cy="658" r="42" fill="#dc2626"/>
+        <circle cx="1320" cy="665" r="38" fill="#ea580c"/>
+      </g>
+      <!-- Slender autumn branch top-right -->
+      <g class="breeze-branch" opacity="0.78">
+        <path d="M1445 90 Q1315 112 1200 165" fill="none" stroke="#3b1d12" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M1310 120 Q1260 88 1215 92" fill="none" stroke="#3b1d12" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="1332" cy="104" rx="12" ry="7" transform="rotate(-18 1332 104)" fill="#f97316"/>
+        <ellipse cx="1270" cy="96" rx="11" ry="6.5" transform="rotate(14 1270 96)" fill="#f59e0b"/>
+        <ellipse cx="1222" cy="150" rx="12" ry="7" transform="rotate(-25 1222 150)" fill="#ef4444"/>
+        <ellipse cx="1255" cy="138" rx="10" ry="6" transform="rotate(20 1255 138)" fill="#fb923c"/>
+      </g>
+    </svg>
+
+    <!-- Ultra-lightweight 28fps seasonal particles canvas (idle/stopped on Neon or hidden window) -->
+    <canvas id="season-fx"></canvas>
+  </div>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="spDisc" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#45FF90"/>
+                <stop offset="55%" stop-color="#1ED760"/>
+                <stop offset="100%" stop-color="#0E9E43"/>
+              </linearGradient>
+            </defs>
+            <circle cx="20" cy="20" r="17.5" fill="url(#spDisc)"/>
+            <path d="M12.2 13.6C16.8 11.4 23.2 11.4 27.8 13.6" stroke="#05130A" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M11.5 19.6H27.2M23 15.8L27.2 19.6L23 23.4" stroke="#05130A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28.5 26.8H12.8M17 23L12.8 26.8L17 30.6" stroke="#05130A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-name">SpotShift</div>
+          <div class="brand-tagline" data-i18n="sidebar_tagline">Free • Local • Open Source</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist">
+        <button class="nav-item active" data-tab="quick" role="tab" aria-selected="true">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_quick">No Dev Mode</span>
+        </button>
+
+        <button class="nav-item" data-tab="auto" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3l4 4-4 4"></path>
+              <path d="M3 7h18"></path>
+              <path d="M7 21l-4-4 4-4"></path>
+              <path d="M21 17H3"></path>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_auto">Auto Transfer (API)</span>
+          <span class="nav-status-dot hidden" id="nav-auto-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-tab="dedup" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_dedup">Duplicate Cleaner</span>
+        </button>
+
+        <button class="nav-item" data-tab="backup" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_backup">Backup &amp; GDPR JSON</span>
+        </button>
+
+        <button class="nav-item" data-tab="guide" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav_guide">Setup Guide</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="lang-header" data-i18n="theme_label">Theme</div>
+        <div class="theme-grid" id="theme-switcher">
+          <button class="theme-btn" data-theme-pick="neon">
+            <span class="swatch sw-neon"></span>
+            <span data-i18n="theme_neon">Neon</span>
+          </button>
+          <button class="theme-btn" data-theme-pick="auto" data-i18n-title="theme_auto_hint">
+            <span class="swatch sw-auto"></span>
+            <span data-i18n="theme_auto">Auto</span>
+          </button>
+          <button class="theme-btn" data-theme-pick="winter">
+            <span class="swatch sw-winter"></span>
+            <span data-i18n="theme_winter">Winter</span>
+          </button>
+          <button class="theme-btn" data-theme-pick="spring">
+            <span class="swatch sw-spring"></span>
+            <span data-i18n="theme_spring">Spring</span>
+          </button>
+          <button class="theme-btn" data-theme-pick="summer">
+            <span class="swatch sw-summer"></span>
+            <span data-i18n="theme_summer">Summer</span>
+          </button>
+          <button class="theme-btn" data-theme-pick="autumn">
+            <span class="swatch sw-autumn"></span>
+            <span data-i18n="theme_autumn">Autumn</span>
+          </button>
+        </div>
+
+        <div class="lang-header" data-i18n="language">Language</div>
+        <div class="segmented" id="lang-switcher">
+          <button class="seg-btn" data-lang="en">EN</button>
+          <button class="seg-btn" data-lang="uk">UA</button>
+          <button class="seg-btn" data-lang="ru">RU</button>
+        </div>
+        <div class="version-pill">
+          <span class="dot-live"></span>
+          <span>Spotify API 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="workspace">
+      <main class="content-scroll">
+        <div class="content-inner">
+
+          <!-- PAGE 1: NO DEV MODE -->
+          <section class="page active" id="page-quick">
+            <header class="page-head">
+              <div class="page-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>Zero API Key • 100% Free</span>
+              </div>
+              <h1 data-i18n="quick_title">Transfer Without Developer Mode</h1>
+              <p class="subtitle" data-i18n="quick_subtitle">100% free, no Spotify Premium or Developer Dashboard required</p>
+            </header>
+
+            <div class="steps-row">
+              <div class="step-mini">
+                <span class="step-num">01</span>
+                <div class="step-mini-title" data-i18n="quick_step1_title">Copy playlist links</div>
+                <p class="step-mini-desc" data-i18n="quick_step1_desc"></p>
+              </div>
+              <div class="step-mini">
+                <span class="step-num">02</span>
+                <div class="step-mini-title" data-i18n="quick_step2_title">Switch in Spotify</div>
+                <p class="step-mini-desc" data-i18n="quick_step2_desc"></p>
+              </div>
+              <div class="step-mini">
+                <span class="step-num">03</span>
+                <div class="step-mini-title" data-i18n="quick_step3_title">Save as your own</div>
+                <p class="step-mini-desc" data-i18n="quick_step3_desc"></p>
+              </div>
+            </div>
+            <p class="soft-note" data-i18n="quick_why_note"></p>
+
+            <div class="glass-card">
+              <div class="card-head">
+                <h2 data-i18n="quick_paste_label">Paste Spotify playlist links</h2>
+                <div class="card-actions">
+                  <button class="btn btn-ghost btn-sm" id="btn-quick-paste">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span data-i18n="quick_paste_clip_btn">Paste from Clipboard</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="paste-composer">
+                <textarea id="quick-input" rows="2" placeholder="https://open.spotify.com/playlist/..."></textarea>
+                <button class="btn btn-primary" id="btn-quick-add">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span data-i18n="quick_add_btn">Add Links</span>
+                </button>
+              </div>
+
+              <div class="list-toolbar">
+                <div class="progress-pill" id="quick-progress-label">0 / 0</div>
+                <div class="toolbar-right">
+                  <button class="btn btn-ghost btn-sm" id="btn-quick-clear-done" data-i18n="quick_clear_done_btn">Clear Done</button>
+                  <button class="btn btn-ghost btn-sm text-muted" id="btn-quick-clear-all" data-i18n="quick_clear_all_btn">Clear All</button>
+                </div>
+              </div>
+
+              <div class="quick-list" id="quick-list"></div>
+            </div>
+
+            <!-- GDPR Official Archive Card -->
+            <div class="glass-card gdpr-card" id="gdpr-dropzone">
+              <div class="gdpr-info">
+                <h2 data-i18n="quick_gdpr_title">Or open Spotify's official data export</h2>
+                <p class="muted-desc" data-i18n="quick_gdpr_desc"></p>
+                <div class="gdpr-status" id="gdpr-status"></div>
+              </div>
+              <div class="gdpr-actions">
+                <input type="file" id="gdpr-file-input" accept=".json,application/json" hidden />
+                <button class="btn btn-secondary" id="btn-open-gdpr">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  <span data-i18n="quick_open_gdpr_btn">Open Spotify JSON</span>
+                </button>
+                <button class="btn btn-ghost" id="btn-gdpr-csv" disabled data-i18n="quick_export_csv_btn">Export CSV</button>
+                <button class="btn btn-ghost" id="btn-gdpr-txt" disabled data-i18n="quick_export_txt_btn">Export TXT</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 2: AUTO TRANSFER (API) -->
+          <section class="page" id="page-auto">
+            <header class="page-head">
+              <div class="page-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3l4 4-4 4"></path><path d="M3 7h18"></path></svg>
+                <span>Smart Merge • Anti-Duplicate</span>
+              </div>
+              <h1 data-i18n="auto_title">Automatic Transfer (Spotify API)</h1>
+              <p class="subtitle" data-i18n="auto_subtitle">1-click bulk transfer of playlists &amp; Liked Songs using your Spotify Client ID</p>
+            </header>
+
+            <!-- Config Card -->
+            <div class="glass-card compact-card">
+              <div class="config-grid">
+                <div class="field-group">
+                  <label class="field-label" for="client-id-input" data-i18n="client_id_label">Client ID</label>
+                  <div class="input-row">
+                    <input type="text" id="client-id-input" class="input" autocomplete="off" spellcheck="false" />
+                    <button class="btn btn-secondary" id="btn-save-config" data-i18n="save_config_btn">Save</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="redirect-uri-input" data-i18n="redirect_uri_label">Redirect URI</label>
+                  <div class="input-row">
+                    <input type="text" id="redirect-uri-input" class="input mono" readonly />
+                    <button class="btn btn-secondary" id="btn-copy-redirect" data-i18n="copy_btn">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accounts Pair -->
+            <div class="accounts-row">
+              <div class="glass-card account-card" id="card-source">
+                <div class="account-top">
+                  <div class="avatar" id="avatar-source">1</div>
+                  <div class="account-meta">
+                    <div class="account-role" data-i18n="source_account">Source Account (Old)</div>
+                    <div class="account-status" id="status-source" data-i18n="not_connected">Not connected</div>
+                  </div>
+                  <span class="status-dot" id="dot-source"></span>
+                </div>
+                <div class="account-actions">
+                  <button class="btn btn-primary btn-full" id="btn-login-source" data-i18n="connect_source_btn">Sign In Old</button>
+                  <button class="btn btn-ghost btn-sm hidden" id="btn-disconnect-source" data-i18n="disconnect_btn">Disconnect</button>
+                </div>
+              </div>
+
+              <div class="flow-arrow" id="flow-arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+
+              <div class="glass-card account-card" id="card-target">
+                <div class="account-top">
+                  <div class="avatar" id="avatar-target">2</div>
+                  <div class="account-meta">
+                    <div class="account-role" data-i18n="target_account">Target Account (New)</div>
+                    <div class="account-status" id="status-target" data-i18n="not_connected">Not connected</div>
+                  </div>
+                  <span class="status-dot" id="dot-target"></span>
+                </div>
+                <div class="account-actions">
+                  <button class="btn btn-primary btn-full" id="btn-login-target" data-i18n="connect_target_btn">Sign In New</button>
+                  <button class="btn btn-ghost btn-sm hidden" id="btn-disconnect-target" data-i18n="disconnect_btn">Disconnect</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pending Auth Banner (for Incognito / Switch Account) -->
+            <div class="auth-banner hidden" id="auth-banner">
+              <div class="auth-banner-text">
+                <span class="spinner"></span>
+                <span data-i18n="open_browser_hint"></span>
+              </div>
+              <div class="auth-banner-btns">
+                <button class="btn btn-secondary btn-sm" id="btn-copy-auth-url" data-i18n="copy_auth_url_btn">Copy Login URL</button>
+                <button class="btn btn-ghost btn-sm" id="btn-cancel-auth" data-i18n="stop_btn">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Playlists & Options Card -->
+            <div class="glass-card">
+              <div class="playlist-toolbar">
+                <div class="toolbar-left">
+                  <button class="btn btn-secondary btn-sm" id="btn-load-playlists">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                    <span data-i18n="load_playlists_btn">Load Playlists</span>
+                  </button>
+                  <button class="btn btn-ghost btn-sm" id="btn-select-all" data-i18n="select_all_btn">Select All</button>
+                  <button class="btn btn-ghost btn-sm" id="btn-deselect-all" data-i18n="deselect_all_btn">Clear</button>
+                  <label class="chip-toggle">
+                    <input type="checkbox" id="chk-only-owned" />
+                    <span data-i18n="only_owned_chk">Only playlists created by me</span>
+                  </label>
+                </div>
+                <div class="search-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="playlist-search" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="playlist-list" id="playlist-list"></div>
+
+              <div class="options-grid">
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-liked" checked />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="include_liked_chk">Liked Songs</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-covers" checked />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="transfer_covers_chk">Transfer custom playlist covers</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-artists" />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="include_artists_chk">Followed Artists</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-albums" />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="include_albums_chk">Saved Albums</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-shows" />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="include_shows_chk">Saved Podcasts (Shows)</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-merge" checked />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="merge_existing_chk">Smart merge same-name playlists</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-dedup" checked />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="dedup_by_title_chk">Analyze songs by title &amp; artist</span>
+                </label>
+
+                <label class="switch-row">
+                  <span class="switch">
+                    <input type="checkbox" id="opt-visibility" checked />
+                    <span class="slider"></span>
+                  </span>
+                  <span class="switch-label" data-i18n="preserve_visibility_chk">Preserve public / private visibility</span>
+                </label>
+              </div>
+
+              <div class="cta-bar">
+                <div class="selected-counter" id="selected-counter"></div>
+                <div class="cta-btns">
+                  <button class="btn btn-danger hidden" id="btn-cancel-transfer" data-i18n="stop_btn">Cancel</button>
+                  <button class="btn btn-secondary" id="btn-preview-transfer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span data-i18n="preview_btn">Preview Changes</span>
+                  </button>
+                  <button class="btn btn-primary btn-lg" id="btn-start-transfer">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 3l4 4-4 4"></path><path d="M3 7h18"></path><path d="M7 21l-4-4 4-4"></path><path d="M21 17H3"></path></svg>
+                    <span data-i18n="transfer_btn">Transfer Selected</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dry-Run Diff Preview Panel -->
+            <div class="glass-card preview-card hidden" id="preview-panel">
+              <div class="card-head">
+                <h2 class="accent-heading" data-i18n="preview_title">Transfer Dry-Run Preview</h2>
+                <button class="btn btn-ghost btn-sm" id="btn-close-preview" data-i18n="preview_close_btn">Close</button>
+              </div>
+              <div class="preview-summary" id="preview-summary"></div>
+              <div class="preview-list" id="preview-list"></div>
+              <div class="cta-bar">
+                <div></div>
+                <button class="btn btn-primary" id="btn-confirm-preview" data-i18n="preview_confirm_btn">Confirm &amp; Start Transfer</button>
+              </div>
+            </div>
+
+            <!-- Skipped / Unavailable Tracks Report Banner -->
+            <div class="glass-card skipped-banner hidden" id="skipped-banner">
+              <div class="gdpr-info">
+                <h2 id="skipped-banner-title">Skipped Tracks</h2>
+                <p class="muted-desc" data-i18n="skipped_report_desc"></p>
+              </div>
+              <div class="gdpr-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-skipped-txt" data-i18n="skipped_dl_txt_btn">Report (.txt)</button>
+                <button class="btn btn-secondary btn-sm" id="btn-skipped-csv" data-i18n="skipped_dl_csv_btn">Report (.csv)</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE: DUPLICATE CLEANER -->
+          <section class="page" id="page-dedup">
+            <header class="page-head">
+              <div class="page-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path></svg>
+                <span>URI + Title Analysis</span>
+              </div>
+              <h1 data-i18n="dedup_title">Duplicate Cleaner</h1>
+              <p class="subtitle" data-i18n="dedup_subtitle"></p>
+            </header>
+
+            <div class="glass-card compact-card">
+              <div class="dedup-toolbar">
+                <div class="dedup-controls">
+                  <span class="field-label" data-i18n="dedup_account_label">Account to scan:</span>
+                  <div class="segmented segmented-inline" id="dedup-account-switch">
+                    <button class="seg-btn" data-acc="source" data-i18n="dedup_acc_source">Old Account</button>
+                    <button class="seg-btn active" data-acc="target" data-i18n="dedup_acc_target">New Account</button>
+                  </div>
+                  <label class="chip-toggle">
+                    <input type="checkbox" id="dedup-match-title" checked />
+                    <span data-i18n="dedup_by_title_chk">Analyze songs by title &amp; artist</span>
+                  </label>
+                </div>
+                <div class="cta-btns">
+                  <button class="btn btn-primary" id="btn-dedup-scan" data-i18n="dedup_scan_btn">Scan My Playlists</button>
+                  <button class="btn btn-danger hidden" id="btn-dedup-clean-all" data-i18n="dedup_clean_all_btn">Clean All Duplicates</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="dedup-list" id="dedup-list"></div>
+            </div>
+          </section>
+
+          <!-- PAGE 3: BACKUP & JSON -->
+          <section class="page" id="page-backup">
+            <header class="page-head">
+              <div class="page-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>JSON • Playlist1.json • YourLibrary.json</span>
+              </div>
+              <h1 data-i18n="backup_title">Backup &amp; Import JSON</h1>
+              <p class="subtitle" data-i18n="backup_subtitle"></p>
+            </header>
+
+            <div class="two-col-grid">
+              <div class="glass-card feature-card">
+                <div class="feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </div>
+                <h2 data-i18n="backup_export_card_title">Export from Source (Old) Account</h2>
+                <p class="muted-desc" data-i18n="backup_export_card_desc"></p>
+                <div class="feature-actions">
+                  <button class="btn btn-primary" id="btn-export-json" data-i18n="export_json_btn">Export to JSON</button>
+                </div>
+              </div>
+
+              <div class="glass-card feature-card" id="import-dropzone">
+                <div class="feature-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h2 data-i18n="backup_import_card_title">Import to Target (New) Account</h2>
+                <p class="muted-desc" data-i18n="backup_import_card_desc"></p>
+                <div class="feature-actions">
+                  <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+                  <button class="btn btn-primary" id="btn-import-json" data-i18n="import_json_btn">Import from JSON</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 4: SETUP GUIDE -->
+          <section class="page" id="page-guide">
+            <header class="page-head">
+              <div class="page-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                <span>SpotShift Guide</span>
+              </div>
+              <h1 data-i18n="setup_guide_title">How to Use SpotShift</h1>
+              <p class="subtitle" data-i18n="setup_guide_subtitle"></p>
+            </header>
+
+            <div class="glass-card guide-card">
+              <div class="card-head">
+                <h2 class="accent-heading" data-i18n="setup_guide_nodev_title"></h2>
+                <span class="pill-tag mine" data-i18n="guide_a_badge">No Premium • Instant</span>
+              </div>
+              <ol class="guide-steps">
+                <li>
+                  <span class="guide-num">1</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_a_s1_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_a_s1_d"></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="guide-num">2</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_a_s2_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_a_s2_d"></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="guide-num">3</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_a_s3_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_a_s3_d"></p>
+                  </div>
+                </li>
+              </ol>
+              <div class="guide-actions">
+                <button class="btn btn-secondary" id="btn-open-privacy" data-i18n="open_privacy_btn">Open Spotify Privacy</button>
+              </div>
+            </div>
+
+            <div class="glass-card guide-card">
+              <div class="card-head">
+                <h2 class="accent-heading" data-i18n="setup_guide_api_title"></h2>
+                <span class="pill-tag mine" data-i18n="guide_b_badge">1-Click Automation</span>
+              </div>
+              <div class="guide-notice" data-i18n="guide_b_note"></div>
+              <ol class="guide-steps">
+                <li>
+                  <span class="guide-num">1</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_b_s1_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_b_s1_d"></p>
+                    <code class="code-pill" id="guide-redirect-pill">http://127.0.0.1:8888/callback</code>
+                  </div>
+                </li>
+                <li>
+                  <span class="guide-num">2</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_b_s2_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_b_s2_d"></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="guide-num">3</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_b_s3_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_b_s3_d"></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="guide-num">4</span>
+                  <div class="guide-step-body">
+                    <div class="guide-step-title" data-i18n="guide_b_s4_t"></div>
+                    <p class="guide-step-desc" data-i18n="guide_b_s4_d"></p>
+                  </div>
+                </li>
+              </ol>
+              <div class="guide-actions">
+                <button class="btn btn-primary" id="btn-open-dashboard" data-i18n="open_dashboard_btn">Open Spotify Dashboard</button>
+                <button class="btn btn-secondary" id="btn-guide-copy-uri">Copy Redirect URI</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- Collapsible Modern Activity Dock -->
+      <footer class="activity-dock" id="activity-dock">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="dock-bar" id="dock-toggle">
+          <div class="dock-left">
+            <span class="dock-status-dot" id="dock-dot"></span>
+            <span class="dock-title" data-i18n="log_title">Activity Log</span>
+            <span class="dock-latest" id="dock-latest"></span>
+          </div>
+          <div class="dock-right">
+            <span class="dock-pct" id="dock-pct"></span>
+            <button class="btn btn-ghost btn-xs" id="btn-clear-logs" data-i18n="clear_log_btn">Clear</button>
+            <span class="dock-chevron" id="dock-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="dock-logs" id="dock-logs"></div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

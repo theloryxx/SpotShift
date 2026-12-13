@@ -1,0 +1,66 @@
+name: Build Windows EXE Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run automated tests
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Install PyInstaller (build runner only)
+        run: python -m pip install --upgrade "pip>=24,<26" "pyinstaller==6.11.1"
+
+      - name: Build standalone SpotShift.exe
+        run: |
+          pyinstaller `
+            --noconfirm `
+            --onefile `
+            --windowed `
+            --name "SpotShift" `
+            --icon "app\icon.ico" `
+            --add-data "app\icon.ico;app" `
+            --add-data "app\locales;app\locales" `
+            --add-data "app\ui;app\ui" `
+            app\run.py
+
+      - name: Upload SpotShift.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpotShift-Windows-x64
+          path: dist/SpotShift.exe
+
+  publish-release:
+    needs: build-windows-exe
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download built SpotShift.exe
+        uses: actions/download-artifact@v4
+        with:
+          name: SpotShift-Windows-x64
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/SpotShift.exe
+          generate_release_notes: true
